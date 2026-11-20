@@ -32,6 +32,8 @@ export default function SubmitCta({
                 </p>
                 <a
                     href={submissionUrl(`directory_${variant}`)}
+                    data-ml-goal="submission_service_click"
+                    data-ml-goal-placement={`directory_${variant}`}
                     target="_blank"
                     rel="noopener"
                     className="group mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"

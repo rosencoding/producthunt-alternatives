@@ -32,7 +32,7 @@ export default function SiteHeader({ current }: { current?: string }) {
                     <Link href="/#launch-guide">Launch guide</Link>
                 </nav>
                 <div className="flex items-center gap-2">
-                    <a href={submissionUrl("navbar")} className="button-primary nav-cta">Get listed on 100+ directories <span aria-hidden="true">↗</span></a>
+                    <a href={submissionUrl("navbar")} className="button-primary nav-cta" data-ml-goal="submission_service_click" data-ml-goal-placement="navbar">Get listed on 100+ directories <span aria-hidden="true">↗</span></a>
                     <button type="button" className="menu-toggle lg:hidden" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
                 </div>
             </div>

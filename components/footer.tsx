@@ -13,7 +13,13 @@ import { hubs, DATA_YEAR } from "@/lib/hubs";
 // dofollow"), which duplicated links to the same URLs on every page.
 const popular = directories.slice(0, 10);
 
-type FooterLink = { href: string; label: string; external?: boolean };
+type FooterLink = {
+    href: string;
+    label: string;
+    external?: boolean;
+    goal?: string;
+    goalPlacement?: string;
+};
 
 function LinkGroup({
     id,
@@ -37,6 +43,8 @@ function LinkGroup({
                         <li key={link.href}>
                             <a
                                 href={link.href}
+                                data-ml-goal={link.goal}
+                                data-ml-goal-placement={link.goalPlacement}
                                 target="_blank"
                                 rel="noopener"
                             >
@@ -116,6 +124,8 @@ export default function Footer() {
                                 href: submissionUrl("footer"),
                                 label: "Submission service",
                                 external: true,
+                                goal: "submission_service_click",
+                                goalPlacement: "footer",
                             },
                             {
                                 href: "https://github.com/krasun/producthuntalternatives/issues",

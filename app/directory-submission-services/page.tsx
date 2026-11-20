@@ -572,6 +572,8 @@ export default function SubmissionServicesPage() {
                         </p>
                         <a
                             href={submissionUrl("services_verdict")}
+                            data-ml-goal="submission_service_click"
+                            data-ml-goal-placement="services_verdict"
                             target="_blank"
                             rel="noopener"
                             className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
@@ -1135,6 +1137,8 @@ export default function SubmissionServicesPage() {
                                     {s.id === "launchdirectories" ? (
                                         <a
                                             href={submissionUrl("services_roundup")}
+                                            data-ml-goal="submission_service_click"
+                                            data-ml-goal-placement="services_roundup"
                                             target="_blank"
                                             rel="noopener"
                                             className="inline-flex items-center gap-1.5 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
@@ -1394,6 +1398,8 @@ export default function SubmissionServicesPage() {
                 </P>
                 <a
                     href={`${directListing.url}?utm_source=producthuntalternatives&utm_medium=referral&utm_campaign=services_roundup`}
+                    data-ml-goal="direct_listing_click"
+                    data-ml-goal-vendor="toolfio"
                     target="_blank"
                     rel="noopener"
                     className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50"

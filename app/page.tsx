@@ -57,7 +57,7 @@ export default function IndexPage() {
                     <h1>Product Hunt alternatives.</h1>
                     <p>Compare {directoryCount} Product Hunt alternatives by audience, Domain Rating, and link type. Find the right directories, or let LaunchDirectories handle the submissions for you.</p>
                     <div className="intro-actions">
-                        <a href={submissionUrl("hero")} className="button-primary hero-submit">Let us handle the submissions <span aria-hidden="true">↗</span></a>
+                        <a href={submissionUrl("hero")} className="button-primary hero-submit" data-ml-goal="submission_service_click" data-ml-goal-placement="hero">Let us handle the submissions <span aria-hidden="true">↗</span></a>
                         <a href="#explore" className="text-link">Explore directories <span aria-hidden="true">↓</span></a>
                     </div>
                     <p className="hero-service-note">Manual submissions · Product details shared once · Submission report included</p>
@@ -74,7 +74,7 @@ export default function IndexPage() {
                                 <li>Manual submissions by our team</li>
                                 <li>A detailed submission report</li>
                             </ul>
-                            <a href={submissionUrl("home_sidebar")} className="button-primary">See packages & pricing <span aria-hidden="true">↗</span></a>
+                            <a href={submissionUrl("home_sidebar")} className="button-primary" data-ml-goal="submission_service_click" data-ml-goal-placement="home_sidebar">See packages & pricing <span aria-hidden="true">↗</span></a>
                             <div className="service-proof"><p>Reviews from LaunchDirectories customers</p><CustomerProof /></div>
                         </section>
                         <section className="sidebar-categories">
@@ -134,7 +134,7 @@ export default function IndexPage() {
                                 <li><strong>Search visibility</strong>, because directory listings rank for &ldquo;best X tools&rdquo; and &ldquo;X alternatives&rdquo; long after launch week.</li>
                                 <li><strong>AI citations</strong>, since ChatGPT and Perplexity pull from the same directories when they recommend tools.</li>
                             </ul>
-                            <a href={submissionUrl("service_section")} className="button-primary">See packages &amp; pricing ↗</a>
+                            <a href={submissionUrl("service_section")} className="button-primary" data-ml-goal="submission_service_click" data-ml-goal-placement="service_section">See packages &amp; pricing ↗</a>
                         </div>
                         <div className="service-section-figure"><ResultsProof /></div>
                     </div>

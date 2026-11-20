@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import Scripts from "@/components/scripts";
+import SubmissionAttribution from "@/components/submission-attribution";
 import { directoryCount } from "@/lib/directories";
 import { DATA_YEAR, SITE_URL } from "@/lib/hubs";
 
@@ -70,6 +71,7 @@ export default function RootLayout({
                 className={`${inter.variable} antialiased`}
             >
                 {children}
+                <SubmissionAttribution />
             </body>
             <Scripts />
         </html>
