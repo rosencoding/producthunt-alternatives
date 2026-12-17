@@ -5,13 +5,13 @@ import SiteHeader from "@/components/site-header";
 import Footer from "@/components/footer";
 import DirectoryExplorer from "@/components/directory-explorer";
 import Favicon from "@/components/favicon";
-import { directories, directoryCount, directoryPageHref, dofollowCount, findDirectory } from "@/lib/directories";
+import { HOME_LIMIT, directoryCount, directoryPageHref, dofollowCount, findDirectory, homeDirectories } from "@/lib/directories";
 import { allAlternatives } from "@/lib/alternatives";
 import { DATA_YEAR, SITE_URL, hubs } from "@/lib/hubs";
 import { submissionUrl } from "@/lib/submission";
 
 const picks = ["uneed", "hacker-news", "betalist", "devhunt", "peerlist", "fazier", "alternativeto", "saashub", "indie-hackers", "future-tools", "g2", "capterra"];
-const ordered = [...directories].sort((a, b) => {
+const ordered = [...homeDirectories].sort((a, b) => {
     const ai = picks.indexOf(a.id), bi = picks.indexOf(b.id);
     return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
 }).map((directory) => ({ ...directory, description: directory.description || allAlternatives.find((a) => a.id === directory.id)?.description }));
@@ -89,7 +89,7 @@ export default function IndexPage() {
                         <p className="sidebar-note">Free to browse. {dofollowCount} directories marked dofollow. Check each platform’s current submission terms.</p>
                     </aside>
                     <section id="explore" className="browse-results">
-                        <div className="section-heading"><h2>Explore launch platforms & directories</h2><span>{directoryCount} platforms</span></div>
+                        <div className="section-heading"><h2>Explore launch platforms & directories</h2><span>Top {HOME_LIMIT} of {directoryCount}</span></div>
                         <DirectoryExplorer items={ordered} />
                     </section>
                 </div>

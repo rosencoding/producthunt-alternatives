@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PageShell from "@/components/page-shell";
 import DirectoryTable from "@/components/directory-table";
 import { SITE_URL, DATA_UPDATED, findHub, type Hub } from "@/lib/hubs";
-import { dofollowCount, directoryCount } from "@/lib/directories";
+import { dofollowCount, directoryCount, outboundRel } from "@/lib/directories";
 
 export function hubMetadata(slug: string): Metadata {
     const h = findHub(slug)!;
@@ -387,7 +387,7 @@ export default function HubPage({ slug }: { slug: string }) {
                                             <a
                                                 href={d.url}
                                                 target="_blank"
-                                                rel="noopener noreferrer"
+                                                rel={outboundRel(d)}
                                                 className="text-blue-600 underline underline-offset-2 hover:text-blue-800"
                                             >
                                                 {d.name}

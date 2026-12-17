@@ -5,6 +5,7 @@ import {
     directories,
     directoryCount,
     dofollowCount,
+    outboundRel,
 } from "@/lib/directories";
 import { hubs, DATA_YEAR } from "@/lib/hubs";
 
@@ -17,6 +18,8 @@ type FooterLink = {
     href: string;
     label: string;
     external?: boolean;
+    /** rel for external links; defaults to "noopener". */
+    rel?: string;
     goal?: string;
     goalPlacement?: string;
 };
@@ -46,7 +49,7 @@ function LinkGroup({
                                 data-ml-goal={link.goal}
                                 data-ml-goal-placement={link.goalPlacement}
                                 target="_blank"
-                                rel="noopener"
+                                rel={link.rel ?? "noopener"}
                             >
                                 {link.label}
                             </a>
@@ -94,6 +97,7 @@ export default function Footer() {
                         links={popular.map((d) => ({
                             href: d.curated ? `/directory/${d.id}` : d.url,
                             external: !d.curated,
+                            rel: outboundRel(d),
                             label: `${d.name} · DR ${d.dr}`,
                         }))}
                     />

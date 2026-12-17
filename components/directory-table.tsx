@@ -5,6 +5,7 @@ import {
     categoryMeta,
     directoryPageHref,
     displayName,
+    outboundRel,
     type Directory,
 } from "@/lib/directories";
 
@@ -58,7 +59,7 @@ export default function DirectoryTable({
                                             <a
                                                 href={d.url}
                                                 target="_blank"
-                                                rel="noopener noreferrer"
+                                                rel={outboundRel(d)}
                                                 className="dir-name"
                                             >
                                                 {displayName(d)}

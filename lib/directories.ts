@@ -51,6 +51,22 @@ export function directoryPageHref(d: Directory): string {
     return d.curated ? `/directory/${d.id}` : d.url;
 }
 
+// Outbound links to directories without an editorial page carry nofollow.
+// Hand-reviewed entries keep a followed link; the long tail does not, so the
+// site reads as a curated guide rather than a link list.
+export function outboundRel(d: Pick<Directory, "curated">): string {
+    return d.curated ? "noopener noreferrer" : "nofollow noopener noreferrer";
+}
+
+// The homepage shows a short list only: every hand-reviewed entry, then the
+// highest-DR rest to fill the count. The full database lives on
+// /directory-submission-sites, which is where the 500-row table belongs.
+export const HOME_LIMIT = 30;
+export const homeDirectories: Directory[] = [
+    ...detailDirectories,
+    ...directories.filter((d) => !d.curated),
+].slice(0, HOME_LIMIT);
+
 /** Closest peers to `d`: same category first, ranked by DR proximity. */
 export function similarDirectories(d: Directory, limit = 10): Directory[] {
     const sameCategory = directories.filter(
